@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3d box</title>
+</head>
+
+<style>
+
+    body{
+        position: absolute;
+        margin-top: 10%;
+        margin-left: 40%;
+    }
+
+    .box {
+        height: 200px;
+        width: 200px;
+        position: relative;
+        top: 50px;
+        /* background: black; */
+        transform-style: preserve-3d;
+        animation: ro 5s linear infinite;
+    }
+
+    .face {
+        height: 200px;
+        width: 200px;
+        position: absolute;
+        background: rgba(30, 144, 255, 0.7);
+        border: 2px solid black;
+    }
+
+    .front {
+        transform: translateZ(100px);
+    }
+
+    .back {
+        transform: rotateY(180deg) translateZ(100px);
+    }
+
+    .right {
+        transform: rotateY(90deg) translateZ(100px);
+    }
+
+    .left {
+        transform: rotateY(-90deg) translateZ(100px);
+    }
+
+    .top {
+        transform: rotateX(90deg) translateZ(100px);
+    }
+
+    .bottom {
+        transform: rotateX(-90deg) translateZ(100px);
+    }
+
+
+    @keyframes ro {
+        from {
+            transform: rotateY(0deg) rotateX(0deg);
+        }
+
+        to {
+            transform: rotateY(360deg) rotateX(360deg);
+        }
+    }
+</style>
+
+<body>
+        <div class="box">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+</body>
+
+</html>
